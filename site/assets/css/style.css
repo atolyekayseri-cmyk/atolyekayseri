@@ -612,3 +612,4 @@ a.service { display: block; color: inherit; }
 .legal { padding-top: 140px; max-width: 780px; }
 .legal h1 { margin-bottom: 16px; } .legal h2 { margin: 28px 0 8px; font-size: 1.2rem; } .legal p, .legal li { color: var(--muted); }
 @media (max-width: 900px) { .teklif__wrap { grid-template-columns: 1fr; gap: 28px; } .teklif { padding-top: 110px; } }
+[hidden] { display: none !important; }

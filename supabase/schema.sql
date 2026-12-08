@@ -193,3 +193,9 @@ begin
     alter publication supabase_realtime add table public.talepler;
   end if;
 end $$;
+
+-- 6) Tablo izinleri (yeni Supabase projelerinde otomatik verilmez)
+grant usage on schema public to service_role, authenticated;
+grant all on public.talepler, public.teklifler, public.ayarlar to service_role;
+grant select, insert, update, delete on public.talepler, public.teklifler, public.ayarlar to authenticated;
+grant usage, select on all sequences in schema public to service_role, authenticated;
