@@ -86,7 +86,7 @@
     try {
       const r = await fetch('/api/talep', { method: 'POST', body: fd });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok || !d.ok) throw new Error(d.hata || 'Gönderilemedi.');
+      if (!r.ok || !d.ok) throw new Error((d.hata || 'Gönderilemedi.') + (d.detay ? ' [' + d.detay + ']' : ''));
       form.hidden = true; document.getElementById('teklifOk').hidden = false;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
