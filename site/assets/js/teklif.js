@@ -19,6 +19,10 @@
     box.dataset.sitekey = siteKey; box.dataset.language = 'tr';
   }
 
+  // Renk önizlemeden gelindiyse model alanını doldur
+  const renk = new URLSearchParams(location.search).get('renk');
+  if (renk && form.elements.model_istegi) form.elements.model_istegi.value = 'Seçilen renk: ' + renk.slice(0, 40);
+
   const say = (t, bad) => { note.textContent = t; note.classList.toggle('is-error', !!bad); };
 
   function compress(file) {

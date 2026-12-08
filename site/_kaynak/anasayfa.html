@@ -197,10 +197,24 @@
             <li>Kol ve ayak detaylarında modern dokunuş</li>
           </ul>
           <p class="ba__hint">← Kaydırıcıyı sürükleyerek karşılaştırın →</p>
+
+          <div class="swatches" id="swatches" hidden>
+            <h3 class="swatches__title">Kendi rengini dene</h3>
+            <div class="swatches__row" role="radiogroup" aria-label="Kanepe rengi">
+              <button type="button" class="sw is-on" role="radio" aria-checked="true" data-renk="hardal" style="--c:#C98A1B"><i></i><span>Hardal</span></button>
+              <button type="button" class="sw" role="radio" aria-checked="false" data-renk="antrasit" style="--c:#3b3f48"><i></i><span>Antrasit</span></button>
+              <button type="button" class="sw" role="radio" aria-checked="false" data-renk="lacivert" style="--c:#1f2f6b"><i></i><span>Lacivert</span></button>
+              <button type="button" class="sw" role="radio" aria-checked="false" data-renk="zumrut" style="--c:#0f6b4a"><i></i><span>Zümrüt</span></button>
+              <button type="button" class="sw" role="radio" aria-checked="false" data-renk="bordo" style="--c:#6e1a2e"><i></i><span>Bordo</span></button>
+            </div>
+            <p class="swatches__note">Renkler ekran ve fotoğraf nedeniyle yaklaşık görünür. Kesin renk, kartelamızdan sizinle birlikte seçilir.</p>
+            <a class="btn btn--gold btn--sm" id="swCta" href="teklif-al.html">Bu renkle teklif al →</a>
+          </div>
         </div>
 
         <div class="ba__slider reveal" id="baSlider">
-          <img src="assets/img/sonra.webp" alt="Yenilendikten sonra hardal renkli kanepe" class="ba__img" />
+          <img src="assets/img/sonra.webp" alt="Yenilendikten sonra hardal renkli kanepe" class="ba__img" id="baAfterImg" />
+          <canvas class="ba__img ba__canvas" id="baCanvas" width="1344" height="987" aria-hidden="true"></canvas>
           <div class="ba__before" id="baBefore">
             <img src="assets/img/once.webp" alt="Yenilenmeden önce eskimiş bej kanepe" class="ba__img" />
           </div>

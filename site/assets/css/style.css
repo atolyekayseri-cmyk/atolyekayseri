@@ -613,3 +613,17 @@ a.service { display: block; color: inherit; }
 .legal h1 { margin-bottom: 16px; } .legal h2 { margin: 28px 0 8px; font-size: 1.2rem; } .legal p, .legal li { color: var(--muted); }
 @media (max-width: 900px) { .teklif__wrap { grid-template-columns: 1fr; gap: 28px; } .teklif { padding-top: 110px; } }
 [hidden] { display: none !important; }
+
+/* ===== Renk önizleme ===== */
+.ba__canvas { opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.ba__canvas.is-on { opacity: 1; }
+.swatches { margin-top: 26px; padding: 18px; border-radius: 18px; background: #fff; border: 1px solid #E4E0F3; box-shadow: var(--shadow-sm); }
+.swatches__title { font-size: 1.05rem; margin-bottom: 12px; }
+.swatches__row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.sw { display: grid; justify-items: center; gap: 6px; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-size: .78rem; font-weight: 600; color: var(--muted); }
+.sw i { width: 46px; height: 46px; border-radius: 50%; background: var(--c); border: 3px solid #fff; box-shadow: 0 0 0 2px #D9D4EC; transition: .2s; }
+.sw:hover i { transform: scale(1.06); }
+.sw.is-on i { box-shadow: 0 0 0 3px var(--gold-500, #B8862A); }
+.sw.is-on { color: var(--indigo-900, #24106E); }
+.sw:focus-visible i { outline: 2px solid #24106E; outline-offset: 3px; }
+.swatches__note { font-size: .8rem; color: var(--muted); margin-bottom: 14px; }
