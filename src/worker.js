@@ -26,11 +26,14 @@ async function verifyTurnstile(env, token, ip) {
   return !!d.success;
 }
 
-const sbHeaders = (env, extra = {}) => ({
-  apikey: env.SUPABASE_SERVICE_KEY,
-  authorization: `Bearer ${env.SUPABASE_SERVICE_KEY}`,
-  ...extra,
-});
+// Yeni tip anahtarlar (sb_secret_...) JWT değildir: yalnızca apikey başlığı gönderilir.
+// Eski tip (eyJ... service_role JWT) anahtarlar için Authorization da eklenir.
+const sbHeaders = (env, extra = {}) => {
+  const key = String(env.SUPABASE_SERVICE_KEY || '').trim();
+  const h = { apikey: key, ...extra };
+  if (!key.startsWith('sb_')) h.authorization = `Bearer ${key}`;
+  return h;
+};
 
 async function handleTalep(request, env, ctx) {
   const ct = request.headers.get('content-type') || '';
@@ -79,7 +82,7 @@ async function handleTalep(request, env, ctx) {
     body: JSON.stringify(kayit),
   });
   if (!ins.ok) {
-    console.error('insert', ins.status, await ins.text());
+    console.error('insert', ins.status, await ins.text(), 'anahtar tanimli mi:', !!env.SUPABASE_SERVICE_KEY);
     return json({ ok: false, hata: 'Talebiniz kaydedilemedi. Lütfen bizi arayın veya WhatsApp’tan yazın.' }, 502);
   }
   const [row] = await ins.json();
