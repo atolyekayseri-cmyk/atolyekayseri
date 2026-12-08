@@ -20,9 +20,8 @@ export default function Login() {
   return (
     <div className="login">
       <form className="card login__card" onSubmit={submit}>
-        <img src="/yonetim/icon-192.png" alt="" width="72" height="72" className="login__logo" />
+        <div className="login__band"><img src="/assets/img/logo-white.png" alt="Atölye Döşeme" width="600" height="371" /></div>
         <h1>Yönetim Paneli</h1>
-        <p className="muted">Atölye Döşeme</p>
         <label>Kullanıcı adı
           <input value={user} onChange={(e) => setUser(e.target.value)} autoComplete="username" autoCapitalize="none" required />
         </label>

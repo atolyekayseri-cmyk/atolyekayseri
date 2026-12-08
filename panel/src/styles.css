@@ -38,10 +38,11 @@ input:focus, textarea:focus { border-color: var(--indigo2); box-shadow: 0 0 0 3p
 .danger { width: 100%; background: none; border: 1px solid #f0c0c8; color: var(--red); padding: 12px; border-radius: 12px; font-weight: 700; margin: 6px 0 20px; cursor: pointer; }
 
 .login { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: linear-gradient(160deg, var(--indigo), #14093f); }
-.login__card { width: 100%; max-width: 380px; text-align: center; }
+.login__card { width: 100%; max-width: 380px; text-align: center; overflow: hidden; padding-top: 0; }
+.login__band { margin: 0 -16px; padding: 26px 20px; background: var(--indigo); border-bottom: 5px solid var(--gold); }
+.login__band img { width: 190px; max-width: 70%; height: auto; display: block; margin: 0 auto; }
 .login__card label { text-align: left; }
-.login__card h1 { margin: 0; font-size: 1.4rem; }
-.login__logo { margin: 0 auto; border-radius: 18px; }
+.login__card h1 { margin: 16px 0 0; font-size: 1.4rem; }
 
 .search { margin-bottom: 10px; }
 .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; scrollbar-width: none; }
