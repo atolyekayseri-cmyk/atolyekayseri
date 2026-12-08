@@ -74,3 +74,17 @@ input:focus, textarea:focus { border-color: var(--indigo2); box-shadow: 0 0 0 3p
 .lightbox img { max-width: 100%; max-height: 92vh; border-radius: 10px; }
 .lightbox button { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 14px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.18); color: #fff; font-size: 26px; }
 @media (min-width: 700px) { .photos { grid-template-columns: repeat(4, 1fr); } }
+.row.between { justify-content: space-between; }
+.btn.sm { padding: 8px 14px; font-size: .85rem; }
+.btn.outline { background: #fff; border: 1px solid #cfc8ea; color: var(--indigo); }
+.grid3 { display: grid; grid-template-columns: 80px 1fr 48px; gap: 10px; align-items: end; }
+.kalem { display: grid; gap: 8px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+.x { height: 46px; border: 1px solid #f0c0c8; background: #fff; border-radius: 12px; cursor: pointer; }
+.x:disabled { opacity: .35; }
+.sum { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
+.sum div { display: flex; justify-content: space-between; }
+.sum .big { font-size: 1.15rem; padding-top: 6px; border-top: 1px solid var(--line); color: var(--indigo); }
+.info-msg { background: #eef0ff; color: #2a2f9a; padding: 10px 12px; border-radius: 10px; margin-bottom: 10px; font-size: .9rem; }
+.stickybar { position: sticky; bottom: calc(66px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; background: var(--bg); padding: 10px 0; z-index: 10; }
+.stickybar .btn { padding: 12px 6px; font-size: .85rem; }
+.switch input { width: 22px; height: 22px; }

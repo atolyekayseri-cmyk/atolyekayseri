@@ -4,7 +4,7 @@ import { DURUMLAR, waNumber, zaman, tamTarih } from './util.js';
 
 const FILTRELER = [['hepsi', 'Tümü'], ['yeni', 'Yeni'], ['teklif_verildi', 'Teklif verildi'], ['onaylandi', 'Onaylandı'], ['iptal', 'İptal']];
 
-export default function Requests({ tick, onChange }) {
+export default function Requests({ tick, onChange, onQuote }) {
   const [rows, setRows] = useState(null);
   const [filtre, setFiltre] = useState('hepsi');
   const [ara, setAra] = useState('');
@@ -48,7 +48,7 @@ export default function Requests({ tick, onChange }) {
 
   if (secili) {
     const r = rows?.find((x) => x.id === secili);
-    if (r) return <Detail r={r} onBack={kapat} onSaved={(n) => setRows((x) => x.map((y) => (y.id === n.id ? n : y)))} onDeleted={() => { setRows((x) => x.filter((y) => y.id !== r.id)); kapat(); onChange?.(); }} />;
+    if (r) return <Detail r={r} onQuote={onQuote} onBack={kapat} onSaved={(n) => setRows((x) => x.map((y) => (y.id === n.id ? n : y)))} onDeleted={() => { setRows((x) => x.filter((y) => y.id !== r.id)); kapat(); onChange?.(); }} />;
   }
 
   return (
@@ -87,7 +87,7 @@ export default function Requests({ tick, onChange }) {
   );
 }
 
-function Detail({ r, onBack, onSaved, onDeleted }) {
+function Detail({ r, onBack, onSaved, onDeleted, onQuote }) {
   const [fotolar, setFotolar] = useState([]);
   const [buyuk, setBuyuk] = useState(null);
   const [not, setNot] = useState(r.ic_not || '');
@@ -135,6 +135,7 @@ function Detail({ r, onBack, onSaved, onDeleted }) {
           <a className="btn gold" href={`tel:${r.telefon}`}>📞 Ara</a>
           <a className="btn green" href={wa} target="_blank" rel="noopener">WhatsApp</a>
         </div>
+        <button className="btn indigo" onClick={() => onQuote?.(r)}>📄 Teklif hazırla</button>
         <div className="kvs">
           {satir('Telefon', r.telefon)}{satir('Ürün', r.urun_turu)}{satir('İşlem', r.islem)}
           {satir('Ölçüler', r.olculer)}{satir('Model / kumaş', r.model_istegi)}{satir('Açıklama', r.aciklama)}
