@@ -21,12 +21,12 @@ function sablon(t, a) {
   const bilgi = (b, v) => v ? `<div class="bl"><span>${b}</span><div>${nl(v)}</div></div>` : '';
   return `
 <style>
-  .pdf{width:794px;background:#fff;color:#17123a;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45}
+  .pdf{width:794px;min-height:1123px;display:flex;flex-direction:column;background:#fff;color:#17123a;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45}
   .pdf *{box-sizing:border-box}
   .hd{background:#24106E;color:#fff;padding:26px 40px;display:flex;justify-content:space-between;align-items:center;border-bottom:5px solid #B8862A}
   .hd img{height:62px}
   .hd .t{text-align:right}.hd .t h1{margin:0;font-size:26px;letter-spacing:.08em}.hd .t div{opacity:.85;margin-top:4px}
-  .bd{padding:28px 40px}
+  .bd{padding:28px 40px;flex:1}
   .meta{display:flex;gap:20px;margin-bottom:22px}
   .box{flex:1;border:1px solid #e4e0f3;border-radius:10px;padding:14px 16px}
   .box h4{margin:0 0 6px;font-size:11px;color:#6b6788;text-transform:uppercase;letter-spacing:.08em}
@@ -34,8 +34,8 @@ function sablon(t, a) {
   table{width:100%;border-collapse:collapse}
   th{background:#24106E;color:#fff;padding:10px 12px;font-size:12px;text-align:left}
   td{padding:11px 12px;border-bottom:1px solid #ece9f6;vertical-align:top}
-  .c{text-align:center;width:50px}.r{text-align:right;white-space:nowrap}
-  th.c,th.r{text-align:center}
+  .c{text-align:center;width:56px}.r{text-align:right;white-space:nowrap;width:120px}
+  th.c{text-align:center}th.r{text-align:right}
   .tot{margin:18px 0 0 auto;width:300px}
   .tot div{display:flex;justify-content:space-between;padding:7px 12px}
   .tot .g{background:linear-gradient(135deg,#E0B24F,#B8862A);color:#1b1040;font-size:16px;font-weight:700;border-radius:8px;margin-top:6px;padding:11px 12px}
@@ -44,7 +44,7 @@ function sablon(t, a) {
   .bl span{display:block;font-size:11px;color:#6b6788;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
   .iban{margin-top:16px;border:1px dashed #B8862A;border-radius:10px;padding:12px 16px;background:#fffdf7}
   .iban b{font-size:15px;letter-spacing:.04em}
-  .ft{margin-top:30px;padding:16px 40px;background:#f5f3fb;color:#6b6788;font-size:11.5px;display:flex;justify-content:space-between;gap:20px}
+  .ft{margin-top:0;padding:16px 40px;background:#f5f3fb;color:#6b6788;font-size:11.5px;display:flex;justify-content:space-between;gap:20px}
   .note{margin-top:18px;font-size:11.5px;color:#6b6788}
 </style>
 <div class="pdf">
