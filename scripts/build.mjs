@@ -1,14 +1,15 @@
-// Statik siteyi dist/ klasörüne kopyalar (_kaynak gibi yayına gitmeyecek klasörler hariç).
-import { cpSync, rmSync, mkdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { rmSync, mkdirSync, cpSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { execSync } from 'node:child_process';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const dist = join(root, 'dist');
+const root = fileURLToPath(new URL('..', import.meta.url));
+const site = fileURLToPath(new URL('../site', import.meta.url));
+const dist = fileURLToPath(new URL('../dist', import.meta.url));
+
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
-cpSync(join(root, 'site'), dist, {
-  recursive: true,
-  filter: (src) => !/[\\/]_kaynak([\\/]|$)/.test(src),
-});
-console.log('Site dist/ klasörüne kopyalandı.');
+cpSync(site, dist, { recursive: true, filter: (src) => !/[\\/]_kaynak([\\/]|$)/.test(src) });
+
+// Yönetim paneli (React + Vite) → dist/yonetim
+execSync('npx vite build --config panel/vite.config.js', { cwd: root, stdio: 'inherit' });
+console.log('Derleme tamam: dist/');
