@@ -1,0 +1,71 @@
+  <main>
+    <section class="section teklif">
+      <div class="container teklif__wrap">
+        <div class="teklif__intro">
+          <span class="eyebrow">Ücretsiz Teklif</span>
+          <h1>Fotoğrafını gönder, <span class="text-gold">teklifini al.</span></h1>
+          <p>Mobilyanızın fotoğraflarını ve isteğinizi iletin; ustamız inceleyip size WhatsApp üzerinden net bir fiyat teklifi göndersin. Yerinde keşif de ücretsiz.</p>
+          <ul class="teklif__steps">
+            <li><b>1</b> Formu doldurun, fotoğraf ekleyin</li>
+            <li><b>2</b> Talebiniz anında bize ulaşır</li>
+            <li><b>3</b> Teklifi WhatsApp’tan size iletelim</li>
+          </ul>
+        </div>
+
+        <form class="form" id="teklifForm" novalidate>
+          <h3>Teklif Talep Formu</h3>
+          <div class="form__row">
+            <label>Ad Soyad *<input type="text" name="ad" required autocomplete="name" placeholder="Adınız Soyadınız" /></label>
+            <label>Telefon *<input type="tel" name="telefon" required autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" /></label>
+          </div>
+          <label>Ürün Türü
+            <select name="urun_turu">
+              <option value="">Seçiniz</option>
+              <option>Koltuk takımı</option>
+              <option>Köşe takımı</option>
+              <option>Tekli koltuk / berjer</option>
+              <option>Sandalye</option>
+              <option>Yatak başlığı / baza</option>
+              <option>Diğer</option>
+            </select>
+          </label>
+          <fieldset class="chips">
+            <legend>İstenen İşlem</legend>
+            <label><input type="checkbox" name="islem" value="Kumaş değişimi" /><span>Kumaş değişimi</span></label>
+            <label><input type="checkbox" name="islem" value="Sünger / yay yenileme" /><span>Sünger / yay</span></label>
+            <label><input type="checkbox" name="islem" value="İskelet / ahşap tamiri" /><span>İskelet / ahşap tamiri</span></label>
+            <label><input type="checkbox" name="islem" value="Komple yenileme" /><span>Komple yenileme</span></label>
+            <label><input type="checkbox" name="islem" value="Restorasyon" /><span>Restorasyon</span></label>
+            <label><input type="checkbox" name="islem" value="Bilmiyorum, görüş istiyorum" /><span>Bilmiyorum</span></label>
+          </fieldset>
+          <label>Ölçüler <small>(varsa)</small><input type="text" name="olculer" maxlength="500" placeholder="Örn. 3’lü koltuk 220 cm, 2 adet berjer" /></label>
+          <label>İstediğiniz Model / Kumaş <small>(varsa)</small><input type="text" name="model_istegi" maxlength="500" placeholder="Örn. bukle kumaş, antrasit renk" /></label>
+          <label>Açıklama<textarea name="aciklama" rows="4" maxlength="2000" placeholder="Mobilyanızın durumu, sorunlar, özel istekleriniz…"></textarea></label>
+
+          <div class="upload">
+            <label class="upload__drop" for="fotoInput">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7h-3.2l-1.6-2H9.8L8.2 7H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm-7 11a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2.2a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6z"/></svg>
+              <b>Fotoğraf ekle</b>
+              <span>En fazla 5 adet · JPG, PNG, WebP</span>
+            </label>
+            <input type="file" id="fotoInput" accept="image/jpeg,image/png,image/webp,image/*" multiple hidden />
+            <div class="upload__list" id="fotoList"></div>
+          </div>
+
+          <input type="text" name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label class="check"><input type="checkbox" name="kvkk" required /><span><a href="kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum, kişisel verilerimin teklif hazırlanması amacıyla işlenmesini onaylıyorum. *</span></label>
+          <div id="turnstileBox" class="turnstile"></div>
+
+          <button type="submit" class="btn btn--gold btn--lg btn--block" id="teklifBtn">Teklif İste</button>
+          <p class="form__note" id="teklifNote" role="status"></p>
+        </form>
+
+        <div class="teklif__ok" id="teklifOk" hidden>
+          <div class="teklif__okico">✓</div>
+          <h2>Talebiniz alındı</h2>
+          <p>Teşekkürler! Fotoğraflarınızı inceleyip en kısa sürede WhatsApp veya telefonla size dönüş yapacağız.</p>
+          <a class="btn btn--gold" href="index.html">Ana Sayfaya Dön</a>
+        </div>
+      </div>
+    </section>
+  </main>

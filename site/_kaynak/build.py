@@ -15,6 +15,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://atolyekayseri.com"  # alan adı (sonunda / yok)
+TURNSTILE_SITEKEY = ""  # Cloudflare Turnstile "site key" (herkese açık); boşsa doğrulama kapalı
 
 FIRMA = {
     "ad": "Atölye Döşeme",
@@ -321,12 +322,12 @@ def header(p, home):
         <a href="{home}#galeri">Çalışmalar</a>
         <a href="{home}#sss">SSS</a>
         <a href="{home}#iletisim">İletişim</a>
-        <a href="tel:{FIRMA['tel1_link']}" class="btn btn--gold nav__cta">Hemen Ara</a>
+        <a href="{p}teklif-al.html" class="btn btn--gold nav__cta">Teklif Al</a>
       </nav>
 
       <div class="header__actions">
         <a href="tel:{FIRMA['tel1_link']}" class="header__phone">{PHONE_SVG}<span>{FIRMA['tel1']}</span></a>
-        <a href="{home}#iletisim" class="btn btn--gold btn--sm">Ücretsiz Keşif</a>
+        <a href="{p}teklif-al.html" class="btn btn--gold btn--sm">Teklif Al</a>
         <button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
@@ -551,6 +552,34 @@ def service_page(h):
     return head(title, h["seo_aciklama"], p, extra, f"hizmetler/{h['slug']}", h["gorsel"]) + header(p, home) + body + footer(p, home)
 
 
+KVKK_HTML = """  <main>
+    <section class="section"><div class="container legal">
+      <h1>KVKK Aydınlatma Metni</h1>
+      <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca, teklif ve keşif talepleriniz kapsamında işlenen kişisel verilerinize ilişkin sizi bilgilendirmek amacıyla hazırlanmıştır.</p>
+      <h2>Veri sorumlusu</h2>
+      <p>Atölye Döşeme — Osmanlı Mah. Işıldak Sk. No: 1/B, 38150 Melikgazi / Kayseri. Telefon: 0530 642 69 99.</p>
+      <h2>İşlenen veriler</h2>
+      <p>Ad soyad, telefon numarası, mobilyaya ilişkin fotoğraflar, ölçü, model/kumaş tercihi ve formda yazdığınız açıklamalar.</p>
+      <h2>İşleme amaçları ve hukuki sebep</h2>
+      <p>Verileriniz; talebinizin değerlendirilmesi, fiyat teklifi hazırlanması, sizinle telefon veya WhatsApp üzerinden iletişim kurulması ve hizmetin yürütülmesi amaçlarıyla, sözleşmenin kurulması ve ifası ile açık rızanız hukuki sebeplerine dayanılarak işlenir.</p>
+      <h2>Aktarım</h2>
+      <p>Verileriniz satılmaz veya pazarlama amacıyla üçüncü kişilerle paylaşılmaz. Verilerin güvenli saklanması ve bildirim e-postalarının gönderilmesi için barındırma, veritabanı ve e-posta hizmeti sağlayıcıları (Cloudflare, Supabase, Resend) kullanılmaktadır; bu sağlayıcıların sunucuları yurt dışında bulunabilir. Formu göndererek bu aktarıma açık rıza vermiş olursunuz.</p>
+      <h2>Saklama süresi</h2>
+      <p>Verileriniz, talebin sonuçlanması ve yasal yükümlülüklerin gerektirdiği süre boyunca saklanır; sonrasında silinir veya anonim hale getirilir.</p>
+      <h2>Haklarınız</h2>
+      <p>KVKK’nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme ve itiraz etme haklarına sahipsiniz. Başvurularınızı yukarıdaki telefon veya adres üzerinden iletebilirsiniz.</p>
+    </div></section>
+  </main>
+"""
+
+
+def simple_page(title, desc, path, main, extra_head="", extra_body="", noindex=False):
+    h = head(title, desc, "", extra_head, path)
+    if noindex:
+        h = h.replace("</head>", '  <meta name="robots" content="noindex" />\n</head>')
+    return h + header("", "") + "\n" + main + footer("", "") + extra_body
+
+
 def build():
     main = open(os.path.join(ROOT, "_kaynak", "anasayfa.html"), encoding="utf-8").read()
     index = (head("Atölye Döşeme | Kayseri Koltuk Döşeme, Mobilya Tamir ve Restorasyon",
@@ -562,16 +591,24 @@ def build():
     os.makedirs(os.path.join(ROOT, "hizmetler"), exist_ok=True)
     for h in HIZMETLER:
         open(os.path.join(ROOT, "hizmetler", h["slug"] + ".html"), "w", encoding="utf-8").write(service_page(h))
+    tmeta = f'\n  <meta name="turnstile-sitekey" content="{TURNSTILE_SITEKEY}" />'
+    teklif_main = open(os.path.join(ROOT, "_kaynak", "teklif.html"), encoding="utf-8").read()
+    open(os.path.join(ROOT, "teklif-al.html"), "w", encoding="utf-8").write(simple_page(
+        "Ücretsiz Teklif Al | Atölye Döşeme Kayseri",
+        "Mobilyanızın fotoğrafını gönderin, Kayseri Atölye Döşeme'den ücretsiz fiyat teklifi alın.",
+        "teklif-al", teklif_main, tmeta, '\n  <script src="assets/js/teklif.js"></script>'))
+    open(os.path.join(ROOT, "kvkk.html"), "w", encoding="utf-8").write(simple_page(
+        "KVKK Aydınlatma Metni | Atölye Döşeme", "Atölye Döşeme KVKK aydınlatma metni.", "kvkk", KVKK_HTML))
     # sitemap.xml + robots.txt
     import datetime
     today = datetime.date.today().isoformat()
-    urls = [(SITE + "/", "1.0")] + [(f"{SITE}/hizmetler/{h['slug']}", "0.8") for h in HIZMETLER]
+    urls = [(SITE + "/", "1.0"), (SITE + "/teklif-al", "0.9")] + [(f"{SITE}/hizmetler/{h['slug']}", "0.8") for h in HIZMETLER]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls)
     sm += "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
     open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(
-        f"User-agent: *\nAllow: /\nDisallow: /_kaynak/\n\nSitemap: {SITE}/sitemap.xml\n")
+        f"User-agent: *\nAllow: /\nDisallow: /_kaynak/\nDisallow: /yonetim\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
     print("Oluşturuldu: index.html +", len(HIZMETLER), "hizmet sayfası + sitemap.xml + robots.txt")
 
 

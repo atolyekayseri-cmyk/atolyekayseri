@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /_kaynak/
+Disallow: /yonetim
+Disallow: /api/
 
 Sitemap: https://atolyekayseri.com/sitemap.xml
