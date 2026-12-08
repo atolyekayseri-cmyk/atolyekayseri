@@ -90,7 +90,7 @@
       form.hidden = true; document.getElementById('teklifOk').hidden = false;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
-      say((err.message || 'Gönderilemedi.') + ' Dilerseniz WhatsApp’tan da yazabilirsiniz.', true);
+      say(err.message || 'Gönderilemedi.', true);
       btn.disabled = false; btn.textContent = 'Teklif İste';
       if (window.turnstile) try { window.turnstile.reset(); } catch {}
     }

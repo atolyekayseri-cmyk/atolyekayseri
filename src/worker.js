@@ -45,6 +45,9 @@ async function handleTalep(request, env, ctx) {
   // Bot tuzağı: görünmez alan doluysa sessizce başarılı say
   if (clean(form.get('web'), 50)) return json({ ok: true });
 
+  if (!env.SUPABASE_SERVICE_KEY || !env.SUPABASE_URL) {
+    return json({ ok: false, hata: 'Sunucu ayarı eksik (kod anahtar-yok). Lütfen bizi arayın veya WhatsApp’tan yazın.' }, 500);
+  }
   const ip = request.headers.get('cf-connecting-ip') || '';
   if (!(await verifyTurnstile(env, form.get('cf-turnstile-response'), ip))) {
     return json({ ok: false, hata: 'Güvenlik doğrulaması başarısız. Sayfayı yenileyip tekrar deneyin.' }, 400);
@@ -82,8 +85,9 @@ async function handleTalep(request, env, ctx) {
     body: JSON.stringify(kayit),
   });
   if (!ins.ok) {
-    console.error('insert', ins.status, await ins.text(), 'anahtar tanimli mi:', !!env.SUPABASE_SERVICE_KEY);
-    return json({ ok: false, hata: 'Talebiniz kaydedilemedi. Lütfen bizi arayın veya WhatsApp’tan yazın.' }, 502);
+    const detay = await ins.text();
+    console.error('insert', ins.status, detay);
+    return json({ ok: false, hata: `Talebiniz kaydedilemedi (kod ${ins.status}). Lütfen bizi arayın veya WhatsApp’tan yazın.`, kod: ins.status, detay: detay.slice(0, 200) }, 502);
   }
   const [row] = await ins.json();
 
